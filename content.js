@@ -821,12 +821,7 @@ window.PORTFOLIO = {
     ],
     /* Planned, not earned. Shown with a "Planned" label. Delete any you will not pursue;
        move one to "earned" with its year once you hold it. */
-    next: [
-      { name: "Certified Instructor", issuer: "The Carpentries", why: "Recognises your teaching of Python, Git and reproducible research." },
-      { name: "Professional Certificate in Data Analysis for Life Sciences", issuer: "HarvardX, via edX", why: "Backs the statistics and R work with a life-science credential." },
-      { name: "Linux Foundation Certified System Administrator (LFCS)", issuer: "The Linux Foundation", why: "Backs the HPC, Linux and isolated-environment work." },
-      { name: "Introduction to Bioinformatics (IBT)", issuer: "H3ABioNet", why: "A pan-African credential that is well known to African genomics employers." }
-    ]
+    next: []
   },
 
   education: [
