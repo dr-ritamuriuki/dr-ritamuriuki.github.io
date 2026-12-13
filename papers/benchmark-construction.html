@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a benchmark must do before its score means anything — Dr. Rita Muriuki</title>
+<meta name="description" content="Four construction properties a computational biology benchmark needs before its score supports a claim about competence, with recommendations for benchmark authors.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dr. Rita Muriuki">
+<meta property="og:title" content="What a benchmark must do before its score means anything">
+<meta property="og:description" content="Four construction properties a computational biology benchmark needs before its score supports a claim about competence, with recommendations for benchmark authors.">
+<meta property="og:url" content="https://dr-ritamuriuki.github.io/papers/benchmark-construction.html">
+<meta property="og:image" content="https://dr-ritamuriuki.github.io/og/og-paper2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preprint: What a benchmark must do before its score means anything">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What a benchmark must do before its score means anything">
+<meta name="twitter:description" content="Four construction properties a computational biology benchmark needs before its score supports a claim about competence, with recommendations for benchmark authors.">
+<meta name="twitter:image" content="https://dr-ritamuriuki.github.io/og/og-paper2.png">
+<link rel="icon" href="../images/rita.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f6faf9,#0b1614); --paper:light-dark(#ffffff,#122220);
+  --ink:light-dark(#0f1f1d,#ecf5f3); --muted:light-dark(#52635f,#9fb5b0);
+  --line:light-dark(#dde9e6,#22383a); --teal:light-dark(#0d7a6f,#5fd4c4);
+  --teal2:light-dark(#19a897,#2a9d8f); --coral:light-dark(#d85f45,#f29a84);
+  --soft:light-dark(#e3f3f0,#163330);
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Inter","Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  border-left:10px solid var(--teal)}
+.wrap{max-width:780px;margin:0 auto;padding:56px 28px 96px}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--coral);margin:0 0 14px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.6vw,46px);
+  line-height:1.16;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:19px;color:var(--muted);margin:0 0 30px}
+.meta{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 50px}
+a.btn{display:inline-block;padding:11px 20px;border-radius:999px;font-size:15px;
+  font-weight:600;text-decoration:none;background:var(--teal);color:#fff}
+a.btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+a.btn:hover{filter:brightness(1.07)}
+h2{font-family:var(--serif);font-size:25px;margin:44px 0 8px;font-weight:600}
+h3{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--teal);margin:46px 0 16px;font-weight:500}
+p{margin:0 0 16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin:0 0 14px}
+.card h4{margin:0 0 6px;font-family:var(--serif);font-size:20px;font-weight:600}
+.card h4 a{color:var(--ink);text-decoration:none}
+.card h4 a:hover{color:var(--teal)}
+.pkg{display:inline-block;font-family:var(--mono);font-size:12px;background:var(--soft);
+  color:var(--teal);padding:3px 9px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.card p{margin:0 0 10px;color:var(--muted);font-size:16px}
+.res{border-left:3px solid var(--coral);padding-left:12px;font-size:15px;color:var(--ink)}
+footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);
+  font-size:15px;color:var(--muted)}
+footer a{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Preprint · figshare · 2026</p>
+<h1>What a benchmark must do before its score means anything</h1>
+<p class="lede">Four construction properties a computational biology benchmark needs before its score supports a claim about competence, with recommendations for benchmark authors.</p>
+<p class="meta">Muriuki R. (2026) · CC BY 4.0 · doi:10.6084/m9.figshare.35306947</p>
+<div class="btns"><a class="btn" href="Muriuki_2026_evaluating_compbio_agents.pdf">Read the PDF</a><a class="btn ghost" href="https://doi.org/10.6084/m9.figshare.35306947">View on figshare</a><a class="btn ghost" href="../">Back to the portfolio</a></div>
+<h2>Summary</h2>
+<p>Benchmarks for automated agents on scientific workflows are multiplying faster than the scrutiny of how they are built. A score is only as meaningful as the construction of the task that produced it.</p>
+<p>This paper sets out four properties a computational biology benchmark needs before any score it produces can be read as evidence of competence: that the ground truth is derived rather than asserted, that the task cannot be passed by pattern-matching the expected output, that the environment is reproducible and isolated, and that grading separates scientific validity from surface agreement.</p>
+<p>Each property is illustrated with the failure it is meant to prevent, including the case of a hardcoded submission that scores full marks on a task whose answer key was written into the task itself.</p>
+<p>The paper closes with concrete recommendations for benchmark authors, and a description of a harness that generates answer keys by running a reference solution, so no expected value is written into the task.</p>
+<h2>Cite this</h2>
+<p class="res">Muriuki R. What a benchmark must do before its score means anything: evaluating automated agents on computational biology workflows. figshare, 2026. doi:10.6084/m9.figshare.35306947</p><footer>
+<p><strong>Dr. Rita Muriuki</strong> — computational life scientist.
+<a href="../">Portfolio</a> ·
+<a href="https://github.com/dr-ritamuriuki">GitHub</a> ·
+<a href="https://orcid.org/0009-0006-6752-0715">ORCID</a></p>
+</footer>
+</div>
+</body>
+</html>

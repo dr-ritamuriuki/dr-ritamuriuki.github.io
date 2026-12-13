@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twelve research packages — Dr. Rita Muriuki</title>
+<meta name="description" content="Open-source computational biology packages for nanobody ranking, developability, antibody numbering, binding kinetics, genomic surveillance, sequencing QC, RNA-seq and biostatistics. All CI-tested on Python 3.10–3.12.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dr. Rita Muriuki">
+<meta property="og:title" content="Twelve open-source research packages">
+<meta property="og:description" content="Open-source computational biology packages for nanobody ranking, developability, antibody numbering, binding kinetics, genomic surveillance, sequencing QC, RNA-seq and biostatistics. All CI-tested on Python 3.10–3.12.">
+<meta property="og:url" content="https://dr-ritamuriuki.github.io/software.html">
+<meta property="og:image" content="https://dr-ritamuriuki.github.io/og/og-software.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Twelve research packages by Dr. Rita Muriuki">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Twelve open-source research packages">
+<meta name="twitter:description" content="Open-source computational biology packages for nanobody ranking, developability, antibody numbering, binding kinetics, genomic surveillance, sequencing QC, RNA-seq and biostatistics. All CI-tested on Python 3.10–3.12.">
+<meta name="twitter:image" content="https://dr-ritamuriuki.github.io/og/og-software.png">
+<link rel="icon" href="images/rita.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f6faf9,#0b1614); --paper:light-dark(#ffffff,#122220);
+  --ink:light-dark(#0f1f1d,#ecf5f3); --muted:light-dark(#52635f,#9fb5b0);
+  --line:light-dark(#dde9e6,#22383a); --teal:light-dark(#0d7a6f,#5fd4c4);
+  --teal2:light-dark(#19a897,#2a9d8f); --coral:light-dark(#d85f45,#f29a84);
+  --soft:light-dark(#e3f3f0,#163330);
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Inter","Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  border-left:10px solid var(--teal)}
+.wrap{max-width:780px;margin:0 auto;padding:56px 28px 96px}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--coral);margin:0 0 14px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.6vw,46px);
+  line-height:1.16;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:19px;color:var(--muted);margin:0 0 30px}
+.meta{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 50px}
+a.btn{display:inline-block;padding:11px 20px;border-radius:999px;font-size:15px;
+  font-weight:600;text-decoration:none;background:var(--teal);color:#fff}
+a.btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+a.btn:hover{filter:brightness(1.07)}
+h2{font-family:var(--serif);font-size:25px;margin:44px 0 8px;font-weight:600}
+h3{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--teal);margin:46px 0 16px;font-weight:500}
+p{margin:0 0 16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin:0 0 14px}
+.card h4{margin:0 0 6px;font-family:var(--serif);font-size:20px;font-weight:600}
+.card h4 a{color:var(--ink);text-decoration:none}
+.card h4 a:hover{color:var(--teal)}
+.pkg{display:inline-block;font-family:var(--mono);font-size:12px;background:var(--soft);
+  color:var(--teal);padding:3px 9px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.card p{margin:0 0 10px;color:var(--muted);font-size:16px}
+.res{border-left:3px solid var(--coral);padding-left:12px;font-size:15px;color:var(--ink)}
+footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);
+  font-size:15px;color:var(--muted)}
+footer a{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Open source</p>
+<h1>Twelve research packages</h1>
+<p class="lede">Each with a test suite that runs in continuous integration on Python 3.10 to 3.12, and figures that regenerate from one command. Every one reports the reasoning behind its output, not just a score.</p>
+<div class="btns"><a class="btn" href="https://github.com/dr-ritamuriuki">All repositories on GitHub</a><a class="btn ghost" href="./">Back to the portfolio</a></div>
+<h3>Protein design</h3>
+<div class="card"><h4><a href="https://github.com/dr-ritamuriuki/nanobody-binder-ranking">nanobody-binder-ranking</a><span class="pkg">nbrank</span></h4><p>Ranks clones from phage display selection counts with ten weighted rules and two penalties, each recording whether it fired.</p><p class="res">ROC AUC 0.830 ± 0.031 against 0.772 for enrichment alone.</p></div>
+<div class="card"><h4><a href="https://github.com/dr-ritamuriuki/nanobody-developability-screen">nanobody-developability-screen</a><span class="pkg">devscreen</span></h4><p>Screens candidate sequences for nine liability motifs weighted by whether they fall in a CDR or in framework, with isoelectric point computed by bisection.</p><p class="res">On a panel of 40: 8 progress, 14 engineer, 18 deprioritise.</p></div>
+<div class="card"><h4><a href="https://github.com/dr-ritamuriuki/antibody-numbering-tools">antibody-numbering-tools</a><span class="pkg">abnum</span></h4><p>IMGT numbering by transfer from a numbered reference, region delimitation in IMGT and Kabat, germline assignment and VHH hallmark detection.</p><p class="res">Numbering verified against the conserved cysteines at IMGT 23 and 104.</p></div>
+<div class="card"><h4><a href="https://github.com/dr-ritamuriuki/phage-display-enrichment">phage-display-enrichment</a><span class="pkg">pdenrich</span></h4><p>Position-specific enrichment matrices and amplification-jackpot detection from selection-round sequencing.</p><p class="res">Scores variants the selection never showed at AUC 0.832, where a per-variant ratio is undefined.</p></div>
+<div class="card"><h4><a href="https://github.com/dr-ritamuriuki/binding-kinetics-fitting">binding-kinetics-fitting</a><span class="pkg">bkfit</span></h4><p>Global 1:1 Langmuir fitting across a concentration series, with bootstrap intervals and six checks that refuse fits the experiment cannot support.</p><p class="res">Recovers the dissociation constant within 1.2%, and flags a converged fit wrong by four orders of magnitude.</p></div>
+<h3>Task design and evaluation</h3>
+<div class="card"><h4><a href="https://github.com/dr-ritamuriuki/agentic-task-harness">agentic-task-harness</a><span class="pkg">ath</span></h4><p>Computational biology tasks with generated answer keys, weighted graders and checksummed offline bundles.</p><p class="res">Catches a hardcoded submission that scores 100% and voids it.</p></div>
+<h3>Genomic surveillance</h3>
+<div class="card"><h4><a href="https://github.com/dr-ritamuriuki/genomic-surveillance-toolkit">genomic-surveillance-toolkit</a><span class="pkg">gstk</span></h4><p>Sequence QC gates, marker-panel lineage calling with a support threshold, Wilson frequency intervals and single-linkage transmission clusters.</p><p class="res">Accuracy of calls 1.00 across five batches, with unassigned samples reported rather than forced.</p></div>
+<div class="card"><h4><a href="https://github.com/dr-ritamuriuki/ngs-qc-pipeline">ngs-qc-pipeline</a><span class="pkg">ngsqc</span></h4><p>Read-level quality metrics, trimming and six QC gates, with every discarded read accounted for and the counts asserted to reconcile.</p><p class="res">Trimming doubles Q30 on a degraded run, at the cost of 55% of bases — reported, not hidden.</p></div>
+<h3>Functional genomics</h3>
+<div class="card"><h4><a href="https://github.com/dr-ritamuriuki/rnaseq-differential-expression">rnaseq-differential-expression</a><span class="pkg">rnadge</span></h4><p>Median-of-ratios normalisation, Welch testing on log counts and Benjamini-Hochberg correction applied across tested genes only.</p><p class="res">Total-count normalisation makes 1,022 false positives where median-of-ratios makes 9.</p></div>
+<h3>Data science</h3>
+<div class="card"><h4><a href="https://github.com/dr-ritamuriuki/cohort-data-harmonisation">cohort-data-harmonisation</a><span class="pkg">coharm</span></h4><p>Schema-driven harmonisation of multi-site cohort data, with a provenance record naming every value coerced, recoded or dropped.</p><p class="res">Mean weight agrees to 0.25 kg across three sites after converting one from pounds.</p></div>
+<div class="card"><h4><a href="https://github.com/dr-ritamuriuki/biostatistics-toolkit">biostatistics-toolkit</a><span class="pkg">biostat</span></h4><p>Effect sizes with intervals, power and sample size, Kaplan-Meier estimation and the log-rank test.</p><p class="res">Reproduces Cohen&#x27;s published sample sizes exactly; interval coverage 94.6% against a nominal 95%.</p></div>
+<div class="card"><h4><a href="https://github.com/dr-ritamuriuki/dr-ritamuriuki.github.io">dr-ritamuriuki.github.io</a><span class="pkg">portfolio</span></h4><p>The source of this site: a single data file driving the layout, published from the same repository.</p><p class="res">Live at dr-ritamuriuki.github.io.</p></div><footer>
+<p><strong>Dr. Rita Muriuki</strong> — computational life scientist.
+<a href="./">Portfolio</a> ·
+<a href="https://github.com/dr-ritamuriuki">GitHub</a> ·
+<a href="https://orcid.org/0009-0006-6752-0715">ORCID</a></p>
+</footer>
+</div>
+</body>
+</html>
