@@ -132,19 +132,21 @@ window.PORTFOLIO = {
 
   /* Preprints with a DOI. Add the journal version when one exists. */
   publications: {
-    lede: "Deposited on figshare under a CC BY 4.0 licence, each with a DOI.",
+    lede: "Deposited on figshare under a CC BY 4.0 licence, each with a DOI. Both are open access \u2014 read them here or on figshare.",
     items: [
       { title: "Transparent triage of nanobody candidates: three open-source tools for enrichment ranking, developability screening and binding-kinetics fitting",
         venue: "Preprint, figshare",
         year: "2026",
         doi: "10.6084/m9.figshare.35306920",
         url: "https://doi.org/10.6084/m9.figshare.35306920",
+        pdf: "papers/Muriuki_2026_nanobody_triage_software.pdf",
         text: "A software paper describing nbrank, devscreen and bkfit, benchmarked on simulated campaigns with known ground truth." },
       { title: "What a benchmark must do before its score means anything: evaluating automated agents on computational biology workflows",
         venue: "Preprint, figshare",
         year: "2026",
         doi: "10.6084/m9.figshare.35306947",
         url: "https://doi.org/10.6084/m9.figshare.35306947",
+        pdf: "papers/Muriuki_2026_evaluating_compbio_agents.pdf",
         text: "Four construction properties a benchmark needs before its score supports a claim about competence, with recommendations for benchmark authors." }
     ]
   },

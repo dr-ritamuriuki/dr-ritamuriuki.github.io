@@ -242,9 +242,20 @@ p{margin:0 0 14px}
   .pub h3{font-size:16px;margin:0 0 5px;line-height:1.38}
   .pub .meta{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.02em}
   .pub p{margin:7px 0 0;font-size:14.5px;color:var(--muted)}
-  .pub a.doi{font-family:var(--mono);font-size:11px;color:var(--teal);text-decoration:none;
+  .pub a.doi{font-family:var(--mono);font-size:11px;color:var(--muted);text-decoration:none;
              letter-spacing:.02em}
-  .pub a.doi:hover{text-decoration:underline}
+  .pub a.doi:hover{text-decoration:underline;color:var(--teal)}
+  .pub .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:11px}
+  .pub a.read{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;
+              letter-spacing:.07em;text-transform:uppercase;text-decoration:none;color:#fff;
+              background:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:7px 14px;
+              transition:background .15s ease,transform .15s ease}
+  .pub a.read:hover{background:var(--teal2,var(--teal));transform:translateY(-1px)}
+  .pub a.ghost{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;
+               letter-spacing:.07em;text-transform:uppercase;text-decoration:none;color:var(--teal);
+               border:1px solid var(--line);border-radius:999px;padding:7px 14px;
+               transition:border-color .15s ease}
+  .pub a.ghost:hover{border-color:var(--teal)}
   </style>
   <section id="publications">
     <p class="eyebrow">Writing</p>
@@ -587,7 +598,11 @@ if (D.publications && D.publications.items && D.publications.items.length) {
         <h3>${esc(p.title)}</h3>
         <div class="meta">${esc(p.venue || '')}</div>
         ${p.text ? `<p>${esc(p.text)}</p>` : ''}
-        ${p.url ? `<p><a class="doi" href="${esc(p.url)}" target="_blank" rel="noopener">doi:${esc(p.doi || p.url)}</a></p>` : ''}
+        <div class="acts">
+          ${p.pdf ? `<a class="read" href="${esc(p.pdf)}" target="_blank" rel="noopener">Read the paper &rarr;</a>` : ''}
+          ${p.url ? `<a class="ghost" href="${esc(p.url)}" target="_blank" rel="noopener">View on figshare</a>` : ''}
+        </div>
+        ${p.doi ? `<p><a class="doi" href="${esc(p.url || '#')}" target="_blank" rel="noopener">doi:${esc(p.doi)}</a></p>` : ''}
       </div>
     </article>`).join('');
 }
