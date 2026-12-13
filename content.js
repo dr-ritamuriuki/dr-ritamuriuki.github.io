@@ -848,8 +848,8 @@ window.PORTFOLIO = {
     heading: "Open to AI evaluation, bioinformatics and genomic data science roles",
     email: "",
     phone: "",
-    linkedin: "https://www.linkedin.com/in/rita-kendi-muriuki-8a1b34455/",
-    linkedinLabel: "rita-kendi-muriuki",
+    linkedin: "https://www.linkedin.com/in/dr-rita-muriuki-8a1b34455/",
+    linkedinLabel: "dr-rita-muriuki",
     /* Fill these in as each profile goes live; empty ones are simply not shown. */
     github: "https://github.com/dr-ritamuriuki",
     githubLabel: "github.com/dr-ritamuriuki",
