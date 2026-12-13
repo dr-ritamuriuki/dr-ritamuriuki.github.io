@@ -234,6 +234,52 @@ p{margin:0 0 14px}
   </section>
 
   <style>
+  .pub{border-bottom:1px solid var(--line);padding:16px 0;display:grid;
+       grid-template-columns:62px minmax(0,1fr);gap:16px;align-items:baseline}
+  .pub:last-child{border-bottom:0}
+  .pub .yr{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--coral);
+           font-variant-numeric:tabular-nums}
+  .pub h3{font-size:16px;margin:0 0 5px;line-height:1.38}
+  .pub .meta{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.02em}
+  .pub p{margin:7px 0 0;font-size:14.5px;color:var(--muted)}
+  .pub a.doi{font-family:var(--mono);font-size:11px;color:var(--teal);text-decoration:none;
+             letter-spacing:.02em}
+  .pub a.doi:hover{text-decoration:underline}
+  </style>
+  <section id="publications">
+    <p class="eyebrow">Writing</p>
+    <h2>Preprints</h2>
+    <p class="sw-lede" id="pub-lede"></p>
+    <div id="pub-list"></div>
+  </section>
+
+  <style>
+  .sw-lede{font-size:16px;color:var(--muted);max-width:62ch;margin:0 0 22px}
+  .sw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(282px,1fr));gap:14px}
+  .sw{border:1px solid var(--line);border-radius:12px;padding:16px 17px 15px;background:var(--card);
+      display:flex;flex-direction:column;gap:9px;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+  .sw:hover{transform:translateY(-3px);box-shadow:0 10px 26px -14px rgba(0,0,0,.34);border-color:var(--teal)}
+  .sw-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .sw h3{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:-.01em;margin:0;word-break:break-word}
+  .sw .pkg{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+           color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:2px 7px;flex:none}
+  .sw p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+  .sw .res{font-size:13px;color:var(--ink);border-left:2px solid var(--coral);padding-left:10px}
+  .sw a.code{margin-top:auto;font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+             text-transform:uppercase;color:var(--teal);text-decoration:none}
+  .sw a.code:hover{text-decoration:underline}
+  .sw-area{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+           color:var(--muted);margin:26px 0 10px}
+  .sw-area:first-of-type{margin-top:0}
+  </style>
+  <section id="software">
+    <p class="eyebrow">Code</p>
+    <h2>Open-source software</h2>
+    <p class="sw-lede" id="sw-lede"></p>
+    <div id="sw-list"></div>
+  </section>
+
+  <style>
   .job{display:grid;grid-template-columns:134px minmax(0,1fr);gap:22px;padding:22px 0;border-bottom:1px solid var(--line)}
   .job .when{font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--coral);line-height:1.5}
   .job h3{font-size:18px;margin-bottom:3px}
@@ -531,10 +577,46 @@ $('foot').innerHTML = '<span>\u00a9 ' + new Date().getFullYear() + ' ' + esc(P.n
   onScroll();
 }
 
+/* Preprints. */
+if (D.publications && D.publications.items && D.publications.items.length) {
+  $('pub-lede').textContent = D.publications.lede || '';
+  $('pub-list').innerHTML = D.publications.items.map(p => `
+    <article class="pub">
+      <div class="yr">${esc(p.year || '')}</div>
+      <div>
+        <h3>${esc(p.title)}</h3>
+        <div class="meta">${esc(p.venue || '')}</div>
+        ${p.text ? `<p>${esc(p.text)}</p>` : ''}
+        ${p.url ? `<p><a class="doi" href="${esc(p.url)}" target="_blank" rel="noopener">doi:${esc(p.doi || p.url)}</a></p>` : ''}
+      </div>
+    </article>`).join('');
+}
+
+/* Open-source software, grouped by the area each package serves. */
+if (D.software && D.software.repos && D.software.repos.length) {
+  $('sw-lede').textContent = D.software.lede || '';
+  const byArea = {};
+  D.software.repos.forEach(r => { (byArea[r.area] = byArea[r.area] || []).push(r); });
+  $('sw-list').innerHTML = Object.entries(byArea).map(([area, items]) => `
+    <p class="sw-area">${esc(area)}</p>
+    <div class="sw-grid">
+      ${items.map(r => `
+        <article class="sw">
+          <div class="sw-top">
+            <h3>${esc(r.name)}</h3>
+            ${r.pkg ? `<span class="pkg">${esc(r.pkg)}</span>` : ''}
+          </div>
+          <p>${esc(r.text)}</p>
+          ${r.result ? `<p class="res">${esc(r.result)}</p>` : ''}
+          ${r.repo ? `<a class="code" href="${esc(r.repo)}" target="_blank" rel="noopener">View code &rarr;</a>` : ''}
+        </article>`).join('')}
+    </div>`).join('');
+}
+
 /* Index built from the sections actually present. */
 const secs = [...document.querySelectorAll('main section')];
 const titles = {about:'About', focus:'Research focus', evaluation:'Task design', projects:'Projects',
-  experience:'Experience', skills:'Skills', credentials:'Credentials', education:'Education', contact:'Contact'};
+  software:'Software', publications:'Preprints', experience:'Experience', skills:'Skills', credentials:'Credentials', education:'Education', contact:'Contact'};
 $('nav').innerHTML = secs.map((s,i) =>
   `<li><a href="#${s.id}"><span class="n">${String(i+1).padStart(2,'0')}</span>${titles[s.id]||s.id}</a></li>`).join('');
 const navLinks = [...document.querySelectorAll('#nav a')];

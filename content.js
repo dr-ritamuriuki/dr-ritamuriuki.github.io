@@ -130,6 +130,81 @@ window.PORTFOLIO = {
     }
   ],
 
+  /* Preprints with a DOI. Add the journal version when one exists. */
+  publications: {
+    lede: "Deposited on figshare under a CC BY 4.0 licence, each with a DOI.",
+    items: [
+      { title: "Transparent triage of nanobody candidates: three open-source tools for enrichment ranking, developability screening and binding-kinetics fitting",
+        venue: "Preprint, figshare",
+        year: "2026",
+        doi: "10.6084/m9.figshare.35306920",
+        url: "https://doi.org/10.6084/m9.figshare.35306920",
+        text: "A software paper describing nbrank, devscreen and bkfit, benchmarked on simulated campaigns with known ground truth." },
+      { title: "What a benchmark must do before its score means anything: evaluating automated agents on computational biology workflows",
+        venue: "Preprint, figshare",
+        year: "2026",
+        doi: "10.6084/m9.figshare.35306947",
+        url: "https://doi.org/10.6084/m9.figshare.35306947",
+        text: "Four construction properties a benchmark needs before its score supports a claim about competence, with recommendations for benchmark authors." }
+    ]
+  },
+
+  /* Open-source repositories. Each one is tested in CI and reproduces its own
+     figures from a single command. Add or remove entries freely. */
+  software: {
+    lede: "Twelve open-source packages, each with a test suite that runs in continuous integration on Python 3.10 to 3.12 and figures that regenerate from one command. Every one reports the reasoning behind its output, not just a score.",
+    repos: [
+      { name: "nanobody-binder-ranking", pkg: "nbrank", area: "Protein design",
+        text: "Ranks clones from phage display selection counts with ten weighted rules and two penalties, each recording whether it fired.",
+        result: "ROC AUC 0.830 \u00b1 0.031 against 0.772 for enrichment alone.",
+        repo: "https://github.com/dr-ritamuriuki/nanobody-binder-ranking" },
+      { name: "nanobody-developability-screen", pkg: "devscreen", area: "Protein design",
+        text: "Screens candidate sequences for nine liability motifs weighted by whether they fall in a CDR or in framework, with isoelectric point computed by bisection.",
+        result: "On a panel of 40: 8 progress, 14 engineer, 18 deprioritise.",
+        repo: "https://github.com/dr-ritamuriuki/nanobody-developability-screen" },
+      { name: "antibody-numbering-tools", pkg: "abnum", area: "Protein design",
+        text: "IMGT numbering by transfer from a numbered reference, region delimitation in IMGT and Kabat, germline assignment and VHH hallmark detection.",
+        result: "Numbering verified against the conserved cysteines at IMGT 23 and 104.",
+        repo: "https://github.com/dr-ritamuriuki/antibody-numbering-tools" },
+      { name: "phage-display-enrichment", pkg: "pdenrich", area: "Protein design",
+        text: "Position-specific enrichment matrices and amplification-jackpot detection from selection-round sequencing.",
+        result: "Scores variants the selection never showed at AUC 0.832, where a per-variant ratio is undefined.",
+        repo: "https://github.com/dr-ritamuriuki/phage-display-enrichment" },
+      { name: "binding-kinetics-fitting", pkg: "bkfit", area: "Protein design",
+        text: "Global 1:1 Langmuir fitting across a concentration series, with bootstrap intervals and six checks that refuse fits the experiment cannot support.",
+        result: "Recovers the dissociation constant within 1.2%, and flags a converged fit wrong by four orders of magnitude.",
+        repo: "https://github.com/dr-ritamuriuki/binding-kinetics-fitting" },
+      { name: "agentic-task-harness", pkg: "ath", area: "Task design and evaluation",
+        text: "Computational biology tasks with generated answer keys, weighted graders and checksummed offline bundles.",
+        result: "Catches a hardcoded submission that scores 100% and voids it.",
+        repo: "https://github.com/dr-ritamuriuki/agentic-task-harness" },
+      { name: "genomic-surveillance-toolkit", pkg: "gstk", area: "Genomic surveillance",
+        text: "Sequence QC gates, marker-panel lineage calling with a support threshold, Wilson frequency intervals and single-linkage transmission clusters.",
+        result: "Accuracy of calls 1.00 across five batches, with unassigned samples reported rather than forced.",
+        repo: "https://github.com/dr-ritamuriuki/genomic-surveillance-toolkit" },
+      { name: "ngs-qc-pipeline", pkg: "ngsqc", area: "Genomic surveillance",
+        text: "Read-level quality metrics, trimming and six QC gates, with every discarded read accounted for and the counts asserted to reconcile.",
+        result: "Trimming doubles Q30 on a degraded run, at the cost of 55% of bases \u2014 reported, not hidden.",
+        repo: "https://github.com/dr-ritamuriuki/ngs-qc-pipeline" },
+      { name: "rnaseq-differential-expression", pkg: "rnadge", area: "Functional genomics",
+        text: "Median-of-ratios normalisation, Welch testing on log counts and Benjamini-Hochberg correction applied across tested genes only.",
+        result: "Total-count normalisation makes 1,022 false positives where median-of-ratios makes 9.",
+        repo: "https://github.com/dr-ritamuriuki/rnaseq-differential-expression" },
+      { name: "cohort-data-harmonisation", pkg: "coharm", area: "Data science",
+        text: "Schema-driven harmonisation of multi-site cohort data, with a provenance record naming every value coerced, recoded or dropped.",
+        result: "Mean weight agrees to 0.25 kg across three sites after converting one from pounds.",
+        repo: "https://github.com/dr-ritamuriuki/cohort-data-harmonisation" },
+      { name: "biostatistics-toolkit", pkg: "biostat", area: "Data science",
+        text: "Effect sizes with intervals, power and sample size, Kaplan-Meier estimation and the log-rank test.",
+        result: "Reproduces Cohen's published sample sizes exactly; interval coverage 94.6% against a nominal 95%.",
+        repo: "https://github.com/dr-ritamuriuki/biostatistics-toolkit" },
+      { name: "dr-ritamuriuki.github.io", pkg: "portfolio", area: "Data science",
+        text: "The source of this site: a single data file driving the layout, published from the same repository.",
+        result: "Live at dr-ritamuriuki.github.io.",
+        repo: "https://github.com/dr-ritamuriuki/dr-ritamuriuki.github.io" }
+    ]
+  },
+
   projects: [
     {
       title: "Machine-Learning-Guided Design and Experimental Validation of Conformation-Specific Protein Binders",
